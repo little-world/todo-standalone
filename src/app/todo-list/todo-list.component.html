@@ -1,0 +1,9 @@
+<ul>
+  <li *ngFor="let todo of todos$ | async">
+    <input type="checkbox" [checked]="todo.completed" (change)="toggleComplete(todo.id)" />
+    <span [style.text-decoration]="todo.completed ? 'line-through' : 'none'">
+          {{ todo.title }}
+        </span>
+    <button (click)="deleteTodo(todo.id)">Delete</button>
+  </li>
+</ul>
